@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+labs.yaml
+**/__pycache__
+**/*.pyc
+frontend/node_modules
+frontend/dist
+.pytest_cache
+**/.DS_Store

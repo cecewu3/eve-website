@@ -1,0 +1,25 @@
+name: eve-portal
+
+services:
+  guacd:
+    image: guacamole/guacd:1.5.5
+    container_name: eve-portal-guacd
+    restart: unless-stopped
+  portal:
+    build: .
+    container_name: eve-portal
+    env_file:
+      - .env
+    depends_on:
+      - guacd
+    environment:
+      LISTEN_HOST: 0.0.0.0
+      LISTEN_PORT: "8080"
+      LABS_CONFIG: /app/labs.yaml
+      STATIC_DIR: /app/frontend/dist
+      GUACD_HOST: guacd
+      GUACD_PORT: "4822"
+    ports:
+      - "${PORTAL_PUBLISH:-8207}:8080"
+    volumes:
+      - ./labs.yaml:/app/labs.yaml:ro
